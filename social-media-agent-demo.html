@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Social Media Agent – Live Demo | Shefali Das</title>
+<meta name="description" content="Try a live demo of Shefali Das's School Social Media Agent: privacy blur, AI captions and principal approval.">
+<style>
+:root{--bg:#08090d;--card:#13131b;--ink:#f2efec;--muted:#a6a4af;--accent:#1fb5a5;--pink:#f783ac;--gold:#ffc83d;--line:#ffffff1c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Arial,sans-serif;background:radial-gradient(ellipse at 85% 0%,#4a1f3a55,transparent 55%),radial-gradient(ellipse at 0% 30%,#0f3b3755,transparent 50%),var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{color:var(--muted);text-decoration:none;font-size:13px}.back:hover{color:var(--ink)}
+.badge{font-size:11px;letter-spacing:2px;font-weight:bold;color:var(--pink);border:1px solid #f783ac60;padding:6px 12px;border-radius:30px}
+h1{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(40px,6vw,74px);line-height:.95;margin:26px 0 10px}
+.lead{color:#c1bec8;max-width:760px;margin:0 0 8px}
+.note{font-size:12px;color:var(--muted);margin:0 0 24px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.step{font-size:12px;padding:7px 12px;border-radius:30px;border:1px solid var(--line);color:var(--muted);background:#ffffff06}
+.step.on{border-color:var(--accent);color:var(--ink);background:#1fb5a522}
+.step.ok{border-color:#1fb5a580;color:#9fe8de}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel h2{font-size:12px;letter-spacing:2px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.body{padding:18px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+select,textarea{width:100%;background:#0b0d10;color:var(--ink);border:1px solid #ffffff25;border-radius:8px;padding:10px;font:inherit;font-size:14px}
+textarea{min-height:78px;resize:vertical}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-weight:bold}
+.go{background:var(--accent);color:#06211e;font-size:15px;margin-top:14px}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.photo{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.photo svg{display:block;width:100%;height:auto}
+.face{transition:filter .9s}
+.blurred .face{filter:url(#blur)}
+.pill{position:absolute;left:10px;top:10px;font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;background:#000a;color:var(--muted)}
+.blurred .pill{color:#9fe8de}
+.log{font:12px/1.7 'Courier New',monospace;color:#9fe8de;padding:12px 18px;min-height:96px;max-height:170px;overflow:auto;background:#0b0d10;border-top:1px solid var(--line)}
+.log div{animation:fade .3s}
+.post{background:#fff;color:#111;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.post .head{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:13px;font-weight:bold}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f783ac,#ffc83d);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.post .cap{padding:10px 12px 12px;font-size:13px;line-height:1.5;white-space:pre-wrap;min-height:60px}
+.post .tags{color:#1d6fd8}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{padding:7px 12px;font-size:12px;background:#ffffff10;color:var(--muted);border:1px solid var(--line)}
+.tabs button.sel{background:#1fb5a522;color:var(--ink);border-color:var(--accent)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.meta div{background:#ffffff08;border-radius:10px;padding:10px;font-size:12px;color:var(--muted)}
+.meta b{display:block;color:var(--ink);font-size:14px;margin-top:2px}
+.approve{border:1px solid #ffc83d55;background:#ffc83d12;border-radius:12px;padding:14px}
+.approve h3{margin:0 0 6px;font-size:14px;color:var(--gold)}
+.approve p{margin:0 0 10px;font-size:13px;color:#d9d5de}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.yes{background:#2fb344;color:#fff}.no{background:transparent;border:1px solid #ffffff30;color:var(--muted)}
+.wa{margin-top:14px;background:#0b141a;border-radius:12px;padding:12px;display:none}
+.wa.show{display:block;animation:fade .4s}
+.wa .t{font-size:11px;color:#8696a0;margin-bottom:6px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:8px;padding:9px 11px;font-size:13px;margin:6px 0;max-width:92%}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:30px 10px}
+.how{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.how b{color:var(--accent);font-family:Impact,sans-serif;font-size:24px;display:block}
+.how p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./#work">← Back to Shefali's portfolio</a>
+    <span class="badge">LIVE DEMO · SAMPLE DATA</span>
+  </div>
+  <h1>School Social Media Agent</h1>
+  <p class="lead">My AI agent helps a school share events safely on Instagram and Facebook. A teacher adds an event photo and a few notes. The agent blurs children's faces, writes captions and hashtags, and sends the post to the principal for approval. Once it is approved, the social media team is told on WhatsApp. Nothing is posted automatically.</p>
+  <p class="note">This demo uses a drawn sample photo and made-up event notes. No real children, accounts or posts are used. The real agent is a Google Apps Script web app used with school Google accounts.</p>
+
+  <div class="steps" id="steps">
+    <span class="step on" data-s="0">1 · Teacher adds event</span>
+    <span class="step" data-s="1">2 · Privacy blur</span>
+    <span class="step" data-s="2">3 · AI captions</span>
+    <span class="step" data-s="3">4 · Principal approval</span>
+    <span class="step" data-s="4">5 · Team notified</span>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>📸 TEACHER INPUT</h2>
+      <div class="body">
+        <div class="photo" id="photo">
+          <span class="pill" id="pill">Faces visible</span>
+          <svg viewBox="0 0 480 300" role="img" aria-label="Drawn sample photo of three pupils at a science fair table">
+            <defs>
+              <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+              <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#e9f5ec"/></linearGradient>
+            </defs>
+            <rect width="480" height="300" fill="url(#wall)"/>
+            <rect x="0" y="230" width="480" height="70" fill="#d9c7a8"/>
+            <rect x="150" y="28" width="180" height="40" rx="8" fill="#1fb5a5"/>
+            <text x="240" y="54" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="17" fill="#fff">SCIENCE FAIR</text>
+            <g id="kid1"><rect x="62" y="150" width="70" height="90" rx="26" fill="#f783ac"/><g class="face"><circle cx="97" cy="122" r="28" fill="#c98b62"/><circle cx="88" cy="118" r="3.5" fill="#222"/><circle cx="106" cy="118" r="3.5" fill="#222"/><path d="M87 132 q10 9 20 0" stroke="#222" stroke-width="3" fill="none"/><path d="M69 112 q28 -34 56 0 q-10 -12 -28 -12 q-18 0 -28 12z" fill="#2b1d14"/></g></g>
+            <g id="kid2"><rect x="205" y="140" width="72" height="100" rx="26" fill="#74c0fc"/><g class="face"><circle cx="241" cy="110" r="29" fill="#8d5a3b"/><circle cx="231" cy="106" r="3.5" fill="#222"/><circle cx="251" cy="106" r="3.5" fill="#222"/><path d="M230 121 q11 9 22 0" stroke="#222" stroke-width="3" fill="none"/><path d="M211 104 q30 -40 60 0 l0 22 q-6 -26 -30 -28 q-24 2 -30 28z" fill="#111"/></g></g>
+            <g id="kid3"><rect x="350" y="152" width="68" height="88" rx="26" fill="#ffc83d"/><g class="face"><circle cx="384" cy="124" r="27" fill="#e0b18c"/><circle cx="375" cy="120" r="3.5" fill="#222"/><circle cx="393" cy="120" r="3.5" fill="#222"/><path d="M375 133 q9 8 18 0" stroke="#222" stroke-width="3" fill="none"/><path d="M357 118 q27 -36 54 0 q-8 -14 -27 -14 q-19 0 -27 14z" fill="#5a3a1e"/></g></g>
+            <rect x="40" y="205" width="400" height="22" rx="4" fill="#8b5e3c"/>
+            <rect x="140" y="176" width="34" height="30" rx="4" fill="#9fe8de" stroke="#1fb5a5" stroke-width="2"/>
+            <path d="M298 206 l14 -34 l14 34z" fill="#ff8787"/><circle cx="312" cy="168" r="6" fill="#ffe066"/>
+            <rect x="180" y="186" width="44" height="20" rx="3" fill="#fff" stroke="#999"/><path d="M186 196 h32" stroke="#74c0fc" stroke-width="3"/>
+          </svg>
+        </div>
+        <label for="event">Event</label>
+        <select id="event">
+          <option value="fair">Year 3 Science Fair</option>
+          <option value="nd">UAE National Day Celebration</option>
+          <option value="eco">Eco Club Recycling Drive</option>
+        </select>
+        <label for="notes">Teacher's notes</label>
+        <textarea id="notes">Year 3 pupils presented plant growth and food chain models. Parents visited. Pupils explained their experiments with confidence.</textarea>
+        <button class="go" id="go">🤖 Create Post with AI Agent</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"><div>&gt; Agent ready. Waiting for a teacher to add an event…</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>📝 DRAFT FOR APPROVAL</h2>
+      <div class="body" id="out"><p class="empty">The agent's draft post will appear here.</p></div>
+    </section>
+  </div>
+
+  <div class="how">
+    <div><b>1</b>Safe by design<p>Children's faces are blurred before anyone sees the draft.</p></div>
+    <div><b>2</b>AI writing<p>Captions for Instagram and Facebook, with hashtags and the best time to post.</p></div>
+    <div><b>3</b>Human approval<p>The principal or vice principal approves, edits or rejects every post.</p></div>
+    <div><b>4</b>Team alert<p>The social media team gets a WhatsApp message with the approved post.</p></div>
+  </div>
+  <footer>Built by Shefali Das · Primary Science Teacher &amp; AI Educator · <a href="./">View full portfolio</a></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;const W=fast?80:650;
+const events={
+ fair:{name:'Year 3 Science Fair',notes:'Year 3 pupils presented plant growth and food chain models. Parents visited. Pupils explained their experiments with confidence.',
+  ig:'🔬🌱 Little scientists, big ideas!\n\nOur Year 3 pupils turned the hall into a laboratory at today\'s Science Fair. From plant growth investigations to food chain models, they explained their experiments with real confidence. Thank you to all the parents who came to cheer them on! 👏',
+  fb:'Our Year 3 Science Fair was a great success! Pupils shared their investigations into how plants grow and how energy moves through food chains. We are proud of the curiosity and confidence they showed while explaining their work to visiting parents. Thank you to our families for your support.',
+  tags:'#ScienceFair #YoungScientists #Year3 #STEM #CuriousMinds #LearningByDoing #UAESchools',time:'Today, 6:30 pm',aud:'Parents & community'},
+ nd:{name:'UAE National Day Celebration',notes:'Pupils performed songs, wore traditional dress and made flags. Assembly in the morning, activities in class.',
+  ig:'🇦🇪 Celebrating the spirit of the Union!\n\nOur pupils marked UAE National Day with songs, traditional dress and handmade flags. A day full of pride, colour and joy. Thank you, UAE! ❤️💚🤍🖤',
+  fb:'Our school community came together to celebrate UAE National Day. Pupils sang, dressed in traditional clothes and made beautiful flags in class. It was a proud and joyful day honouring the nation that we call home.',
+  tags:'#UAENationalDay #SpiritOfTheUnion #ProudOfUAE #SchoolCelebration #UAESchools',time:'Today, 5:00 pm',aud:'Parents & community'},
+ eco:{name:'Eco Club Recycling Drive',notes:'Eco Club collected plastic bottles and paper from every class. Pupils sorted materials and learned about recycling.',
+  ig:'♻️🌍 Small hands, big impact!\n\nOur Eco Club collected bottles and paper from every class this week, then sorted everything ready for recycling. Our pupils are learning that caring for the planet starts at school. 💚',
+  fb:'This week our Eco Club ran a school-wide recycling drive. Pupils collected plastic and paper from every classroom and sorted the materials themselves, learning how recycling helps protect our planet. Well done, eco warriors!',
+  tags:'#EcoClub #Recycling #Sustainability #GreenSchool #EcoWarriors #UAESchools',time:'Tomorrow, 7:00 am',aud:'Parents & community'}
+};
+let cur=null,tab='ig';
+function step(n){document.querySelectorAll('.step').forEach(s=>{const i=+s.dataset.s;s.className='step'+(i<n?' ok':i===n?' on':'')})}
+function log(t){const d=document.createElement('div');d.textContent='> '+t;$('log').append(d);$('log').scrollTop=1e6}
+$('event').onchange=()=>{$('notes').value=events[$('event').value].notes};
+async function typeInto(el,text){el.textContent='';if(fast){el.textContent=text;return}for(let i=0;i<text.length;i+=3){el.textContent=text.slice(0,i+3);await sleep(12)}}
+function renderPost(){const e=cur;$('cap').textContent=tab==='ig'?e.ig:e.fb;$('tabIg').classList.toggle('sel',tab==='ig');$('tabFb').classList.toggle('sel',tab==='fb')}
+async function run(){
+  const e={...events[$('event').value]};e.notes=$('notes').value;cur=e;tab='ig';
+  $('go').disabled=true;$('log').innerHTML='';$('photo').classList.remove('blurred');$('pill').textContent='Faces visible';
+  $('out').innerHTML='<p class="empty">Agent is working…</p>';
+  step(1);log('New event received: '+e.name);await sleep(W);
+  log('Scanning photo for faces… 3 children detected');await sleep(W);
+  $('photo').classList.add('blurred');$('pill').textContent='🔒 3 faces blurred';
+  log('Privacy blur applied to all children\'s faces');await sleep(W);
+  step(2);log('Reading teacher\'s notes and writing captions…');await sleep(W);
+  $('out').innerHTML=`<div class="tabs"><button id="tabIg" class="sel">Instagram</button><button id="tabFb">Facebook</button></div>
+   <div class="post"><div class="head"><span class="av">S</span>school_account</div>
+   <div class="cap" id="cap"></div><div class="cap tags" id="tags"></div></div>
+   <div class="meta"><div>Best time to post<b>${esc(e.time)}</b></div><div>Audience<b>${esc(e.aud)}</b></div></div>
+   <div id="appr"></div>`;
+  $('tabIg').onclick=()=>{tab='ig';renderPost()};$('tabFb').onclick=()=>{tab='fb';renderPost()};
+  await typeInto($('cap'),e.ig);$('tags').textContent=e.tags;
+  log('Instagram and Facebook captions ready · '+e.tags.split(' ').length+' hashtags');await sleep(W);
+  step(3);log('Draft sent to Principal and Vice Principal for approval');
+  $('appr').innerHTML=`<div class="approve"><h3>⏳ Waiting for approval</h3><p>The principal reviews the blurred photo and captions. You are the principal in this demo:</p>
+   <div class="btns"><button class="yes" id="yes">✓ Approve post</button><button class="no" id="no">✗ Send back for changes</button></div></div>
+   <div class="wa" id="wa"><div class="t">WhatsApp · School Social Media Team</div></div>`;
+  $('yes').onclick=approve;$('no').onclick=reject;
+}
+async function approve(){
+  $('appr').querySelector('.approve').innerHTML='<h3 style="color:#69db7c">✅ Approved by the Principal</h3><p>No automatic posting: the social media team posts it themselves.</p>';
+  step(4);log('Approved ✓ Notifying social media team on WhatsApp…');await sleep(W);
+  const wa=$('wa');wa.classList.add('show');
+  wa.insertAdjacentHTML('beforeend',`<div class="bubble">🤖 <b>Social Media Agent</b><br>New post approved: <b>${esc(cur.name)}</b> ✅<br>Photo: faces blurred 🔒<br>Captions: Instagram + Facebook ready<br>Post at: ${esc(cur.time)}</div>`);
+  log('WhatsApp alert sent to the team. Workflow complete.');
+  $('go').disabled=false;$('go').textContent='↺ Try another event';
+  document.querySelectorAll('.step').forEach(s=>s.className='step ok');
+}
+function reject(){
+  $('appr').querySelector('.approve').innerHTML='<h3 style="color:#ff8787">↩ Sent back for changes</h3><p>The teacher gets the principal\'s comments and the agent rewrites the draft. Nothing is posted.</p>';
+  log('Draft returned to teacher with comments. Nothing posted.');
+  $('go').disabled=false;$('go').textContent='↺ Try again';step(0);
+}
+$('go').onclick=run;
+</script>
+</body>
+</html>

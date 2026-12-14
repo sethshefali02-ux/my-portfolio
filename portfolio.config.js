@@ -42,6 +42,8 @@ window.PORTFOLIO = {
     {title:'Building with AI', period:'Now', detail:'After completing an Agentic AI course, designing and building AI learning apps and agents for students, teachers and school leaders: 19 apps and 3 AI agents so far.'}
   ],
   milestones: [
+    {title:'Google AI Professional Certificate', organization:'GOOGLE · COURSERA · DEC 2026', detail:'8-course professional certificate: AI fundamentals, brainstorming, research, writing, content creation, data analysis, app building and app deployment.', image:'assets/1797235541989_image.png'},
+    {title:'AI Fluency for Educators', organization:'ANTHROPIC · CLAUDE ACADEMY · DEC 2026', detail:'Course completion badge on using AI effectively and responsibly in teaching.', image:'assets/1797235556874_image.png'},
     {title:'Understanding Agentic AI', organization:'AGENT ACADEMY · NOV 2026', detail:'Certificate of completion, provided by Digital Workforce Services Plc.', image:'assets/certificates/understanding-agentic-ai.jpg'},
     {title:'AI Fundamentals', organization:'GOOGLE · COURSERA · NOV 2026', detail:'Online course authorised by Google and offered through Coursera.', image:'assets/certificates/google-ai-fundamentals.jpg'},
     {title:'Certified STEM Teacher (Gold)', organization:'NASSCOM · AUG 2026', detail:'FutureSkills Prime assessment, Ministry of Electronics & IT, Government of India. Gold category (70% and above).', image:'assets/certificates/nasscom-stem-teacher.jpg'},

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gmail Intelligence Agent – Live Demo | Shefali Das</title>
+<meta name="description" content="Try a live demo of Shefali Das's Gmail Intelligence Agent using sample school emails.">
+<style>
+:root{--bg:#08090d;--card:#13131b;--ink:#f2efec;--muted:#a6a4af;--accent:#1fb5a5;--high:#ff6b6b;--med:#ffc83d;--low:#74c0fc;--line:#ffffff1c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Arial,sans-serif;background:radial-gradient(ellipse at 85% 0%,#0f3b3766,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:var(--ink)}
+.badge{font-size:11px;letter-spacing:2px;font-weight:bold;color:var(--accent);border:1px solid #1fb5a560;padding:6px 12px;border-radius:30px}
+h1{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(40px,6vw,74px);line-height:.95;margin:26px 0 10px;letter-spacing:.01em}
+.lead{color:#c1bec8;max-width:720px;margin:0 0 8px}
+.note{font-size:12px;color:var(--muted);margin:0 0 26px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:13px 24px;font-weight:bold}
+.run{background:var(--accent);color:#06211e;font-size:16px}
+.run:disabled{opacity:.55;cursor:wait}
+.reset{background:transparent;color:var(--muted);border:1px solid #ffffff30}
+.status{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel h2{font-size:12px;letter-spacing:2px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between}
+.mail{padding:12px 18px;border-bottom:1px solid #ffffff10;display:grid;grid-template-columns:1fr auto;gap:2px 10px;transition:background .3s}
+.mail:last-child{border-bottom:0}
+.mail .from{font-weight:bold;font-size:14px}
+.mail .time{font-size:11px;color:var(--muted)}
+.mail .subj{grid-column:1/-1;font-size:13px;color:#d9d5de}
+.mail .snip{grid-column:1/-1;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail.scan{background:#1fb5a522;box-shadow:inset 3px 0 0 var(--accent)}
+.mail.done{opacity:.45}
+.log{font:12px/1.7 'Courier New',monospace;color:#9fe8de;padding:14px 18px;min-height:120px;max-height:190px;overflow:auto;background:#0b0d10;border-top:1px solid var(--line)}
+.log div{animation:fade .3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.stat{background:#ffffff08;border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:Impact,sans-serif}
+.stat span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.bucket{padding:14px 18px;border-bottom:1px solid var(--line)}
+.bucket h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.item{background:#ffffff07;border-left:3px solid;border-radius:6px;padding:9px 12px;margin:8px 0;font-size:13px;animation:fade .4s}
+.item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tag{display:inline-block;font-size:10px;font-weight:bold;letter-spacing:.5px;padding:2px 7px;border-radius:20px;margin:4px 4px 0 0;background:#ffffff12}
+.tag.reply{background:#ff6b6b30;color:#ffb3b3}
+.tag.date{background:#ffc83d26;color:#ffe08a}
+.empty{font-size:12px;color:var(--muted)}
+.deadlines{padding:14px 18px}
+.deadlines h3{margin:0 0 8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:7px 4px;border-bottom:1px solid #ffffff10}
+td:first-child{color:var(--med);font-weight:bold;white-space:nowrap;width:120px}
+.how{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.how b{color:var(--accent);font-family:Impact,sans-serif;font-size:24px;display:block}
+.how p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./#work">← Back to Shefali's portfolio</a>
+    <span class="badge">LIVE DEMO · SAMPLE DATA</span>
+  </div>
+  <h1>Gmail Intelligence Agent</h1>
+  <p class="lead">My AI agent reads a busy teacher's inbox on a schedule. It sorts each email into high, medium or low priority, pulls out deadlines and key dates, and flags emails that need a reply. Press <b>Run Agent</b> to see it work.</p>
+  <p class="note">This demo uses 10 made-up school emails. No real inbox or personal data is used. The real agent is built with Google Apps Script and runs privately on my own account.</p>
+
+  <div class="controls">
+    <button class="run" id="run">▶ Run Agent</button>
+    <button class="reset" id="reset" hidden>↺ Reset</button>
+    <span class="status" id="status">Inbox: 10 unread emails</span>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2><span>📥 INBOX (SAMPLE)</span><span id="count">10 unread</span></h2>
+      <div id="inbox"></div>
+      <div class="log" id="log" aria-live="polite"><div>&gt; Agent ready. Waiting for scheduled run…</div></div>
+    </section>
+    <section class="panel">
+      <h2><span>🤖 AGENT REPORT</span><span id="when">—</span></h2>
+      <div class="stats">
+        <div class="stat"><b id="sHigh" style="color:var(--high)">0</b><span>HIGH</span></div>
+        <div class="stat"><b id="sMed" style="color:var(--med)">0</b><span>MEDIUM</span></div>
+        <div class="stat"><b id="sLow" style="color:var(--low)">0</b><span>LOW</span></div>
+        <div class="stat"><b id="sReply" style="color:#ffb3b3">0</b><span>NEED REPLY</span></div>
+      </div>
+      <div class="bucket"><h3><span class="dot" style="background:var(--high)"></span>High priority</h3><div id="high"><p class="empty">Run the agent to see results.</p></div></div>
+      <div class="bucket"><h3><span class="dot" style="background:var(--med)"></span>Medium priority</h3><div id="medium"><p class="empty">—</p></div></div>
+      <div class="bucket"><h3><span class="dot" style="background:var(--low)"></span>Low priority</h3><div id="low"><p class="empty">—</p></div></div>
+      <div class="deadlines"><h3>📅 Deadlines &amp; key dates</h3><table><tbody id="dates"><tr><td>—</td><td class="empty">Nothing extracted yet.</td></tr></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="how">
+    <div><b>1</b>Scheduled trigger<p>Runs automatically every morning, with no clicks needed.</p></div>
+    <div><b>2</b>Reads new emails<p>Looks at the sender, subject and message text of each unread email.</p></div>
+    <div><b>3</b>AI analysis<p>Decides urgency, finds dates and deadlines, and spots questions waiting for a reply.</p></div>
+    <div><b>4</b>Clear report<p>Gives a prioritised summary so the most important work is done first.</p></div>
+  </div>
+
+  <footer>Built by Shefali Das · Primary Science Teacher &amp; AI Educator · <a href="./">View full portfolio</a></footer>
+</div>
+
+<script>
+const emails=[
+ {from:'Principal\'s Office',time:'7:42 AM',subj:'URGENT: Inspection evidence needed by Thursday',snip:'Please upload your Year 3 differentiation evidence to the shared folder by Thursday 18 Dec. Can you confirm?',p:'high',why:'Urgent request from leadership with a deadline',reply:true,date:['Thu 18 Dec','Upload inspection evidence']},
+ {from:'Parent – Aisha\'s mother',time:'7:15 AM',subj:'Aisha unwell, missed science test',snip:'Aisha was absent with fever on Monday. Could she take the science test another day?',p:'high',why:'Parent question about a missed assessment',reply:true},
+ {from:'Head of Department',time:'Yesterday',subj:'Mark entry deadline – End of Term 1',snip:'Reminder: all Knowledge, Understanding and Application marks must be entered on the portal by Sunday 21 Dec.',p:'high',why:'Assessment deadline from HOD',reply:false,date:['Sun 21 Dec','Enter Term 1 marks on portal']},
+ {from:'SEN Coordinator',time:'Yesterday',subj:'IEP review meeting – Year 3',snip:'Are you free on Tuesday 16 Dec at 1:30 pm to review IEP targets for two learners?',p:'medium',why:'Meeting request that needs a yes or no',reply:true,date:['Tue 16 Dec, 1:30 pm','IEP review meeting']},
+ {from:'Science Lab Technician',time:'Yesterday',subj:'Equipment for next week\'s experiment',snip:'Please send your list of materials for the plant growth experiment by Wednesday.',p:'medium',why:'Task with a near deadline',reply:true,date:['Wed 17 Dec','Send lab equipment list']},
+ {from:'Events Team',time:'Mon',subj:'UAE National Day photos for newsletter',snip:'Thank you for the class photos. They will appear in the December newsletter.',p:'low',why:'For information only',reply:false},
+ {from:'Admin Office',time:'Mon',subj:'Staff photo day on 7 January',snip:'Staff photos will be taken in the library on Wednesday 7 January.',p:'medium',why:'Upcoming school event to remember',reply:false,date:['Wed 7 Jan','Staff photo day']},
+ {from:'Coursera',time:'Mon',subj:'Congratulations on your certificate!',snip:'You have completed the Google AI Professional Certificate. Share it on LinkedIn.',p:'low',why:'Notification, no action needed',reply:false},
+ {from:'EdTech Newsletter',time:'Sun',subj:'10 AI tools for primary classrooms',snip:'This week: AI quiz makers, reading assistants and more…',p:'low',why:'Newsletter, can be read later',reply:false},
+ {from:'IT Support',time:'Sun',subj:'Password expires in 3 days',snip:'Your school account password will expire soon. Please update it before Wednesday.',p:'medium',why:'Account action needed soon',reply:false,date:['Wed 17 Dec','Update school password']}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const color={high:'var(--high)',medium:'var(--med)',low:'var(--low)'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function renderInbox(){$('inbox').innerHTML=emails.map((e,i)=>`<div class="mail" id="m${i}"><span class="from">${esc(e.from)}</span><span class="time">${e.time}</span><span class="subj">${esc(e.subj)}</span><span class="snip">${esc(e.snip)}</span></div>`).join('')}
+function log(t){const d=document.createElement('div');d.textContent='> '+t;$('log').append(d);$('log').scrollTop=1e6}
+function reset(){renderInbox();$('log').innerHTML='<div>&gt; Agent ready. Waiting for scheduled run…</div>';['high','medium','low'].forEach(k=>$(k).innerHTML='<p class="empty">—</p>');$('high').innerHTML='<p class="empty">Run the agent to see results.</p>';$('dates').innerHTML='<tr><td>—</td><td class="empty">Nothing extracted yet.</td></tr>';['sHigh','sMed','sLow','sReply'].forEach(k=>$(k).textContent='0');$('when').textContent='—';$('status').textContent='Inbox: 10 unread emails';$('count').textContent='10 unread';$('run').disabled=false;$('run').textContent='▶ Run Agent';$('reset').hidden=true}
+async function run(){
+  $('run').disabled=true;$('run').textContent='Agent running…';$('log').innerHTML='';
+  ['high','medium','low'].forEach(k=>$(k).innerHTML='');$('dates').innerHTML='';
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;const wait=fast?60:520;
+  log('Scheduled trigger fired at 07:45');await sleep(wait);
+  log('Fetching unread emails… 10 found');await sleep(wait);
+  const n={high:0,medium:0,low:0,reply:0},dates=[];
+  for(let i=0;i<emails.length;i++){
+    const e=emails[i],m=$('m'+i);m.classList.add('scan');m.scrollIntoView({block:'nearest'});
+    $('status').textContent=`Analysing email ${i+1} of ${emails.length}…`;
+    log(`Reading: "${e.subj}"`);await sleep(wait);
+    log(`  → ${e.p.toUpperCase()} · ${e.why}${e.reply?' · reply needed':''}${e.date?' · date found: '+e.date[0]:''}`);
+    m.classList.remove('scan');m.classList.add('done');
+    n[e.p]++;if(e.reply)n.reply++;if(e.date)dates.push(e.date);
+    $(e.p).insertAdjacentHTML('beforeend',`<div class="item" style="border-color:${color[e.p]}"><b>${esc(e.subj)}</b><small>${esc(e.from)} · ${esc(e.why)}</small>${e.reply?'<span class="tag reply">REPLY NEEDED</span>':''}${e.date?`<span class="tag date">📅 ${esc(e.date[0])}</span>`:''}</div>`);
+    $('sHigh').textContent=n.high;$('sMed').textContent=n.medium;$('sLow').textContent=n.low;$('sReply').textContent=n.reply;
+    $('count').textContent=`${emails.length-i-1} unread`;
+    await sleep(wait/2);
+  }
+  const order=['Tue 16','Wed 17','Thu 18','Sun 21','Wed 7'];
+  dates.sort((a,b)=>order.findIndex(o=>a[0].startsWith(o))-order.findIndex(o=>b[0].startsWith(o)));
+  $('dates').innerHTML=dates.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join('');
+  log(`Done. ${n.high} high, ${n.medium} medium, ${n.low} low · ${n.reply} need a reply · ${dates.length} dates saved`);
+  $('when').textContent='Today 07:45';$('status').textContent='✅ Report ready: start with the high-priority emails';
+  $('run').textContent='✓ Complete';$('reset').hidden=false;
+}
+$('run').onclick=run;$('reset').onclick=reset;renderInbox();
+</script>
+</body>
+</html>
